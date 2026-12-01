@@ -1,4 +1,4 @@
 api_key = "sk_live_abc123xyz789"
-nome_usuario = "fabiano"
+username = "fabiano"
 SECRET_TOKEN = "ghp_1234567890abcdef"
-idade = 44
+age = 44

@@ -1,14 +1,14 @@
 import scanner
 
+
 def main():
-    caminho_pasta = input("Digite o caminho da pasta: ")
-    print(f"\n Iniciando a varredura: {caminho_pasta}")
+    folder_path = input("Enter the folder path: ")
+    print(f"\nStarting scan: {folder_path}")
 
-    scanner.scan_folder(caminho_pasta)
+    scanner.scan_folder(folder_path)
 
-    print("\n Varredura concluída.")
+    print("\nScan complete.")
 
 
-if __name__== "__main__":
+if __name__ == "__main__":
     main()
-
