@@ -12,7 +12,7 @@ def scan_file(filename):
                 if re.search(pattern, line.lower()):
                     print(f"[ALERT] Suspicious line: {line.strip()}")
     except FileNotFoundError:
-        print(f"file not found: {filename}")
+        print(f"File not found: {filename}")
 
 
 def scan_folder(folder_path):

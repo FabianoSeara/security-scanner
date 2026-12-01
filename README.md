@@ -1,55 +1,57 @@
 # 🔐 Security Scanner
 
-Scanner de segurança em linha de comando que varre arquivos de código em
-busca de credenciais expostas (senhas, chaves de API, tokens) deixadas por
-engano no código-fonte — o mesmo tipo de problema que ferramentas como
-Gitleaks resolvem em pipelines de CI/CD.
+A command-line security scanner that searches code files for exposed
+credentials (passwords, API keys, tokens) accidentally left in the source
+code — the same kind of problem that tools like Gitleaks solve in CI/CD
+pipelines.
 
-Este projeto nasceu do interesse em DevSecOps: a proposta foi entender, na
-prática, como esse tipo de ferramenta de segurança funciona por dentro —
-desde a leitura de arquivos até o uso de expressões regulares (regex) para
-detectar padrões com precisão, evitando falsos positivos.
+This project grew out of an interest in DevSecOps: the goal was to understand,
+hands-on, how this kind of security tool works under the hood — from reading
+files to using regular expressions (regex) to detect patterns accurately and
+avoid false positives.
 
-## Funcionalidades
+## Features
 
-- **Varredura de pasta completa**: percorre recursivamente todos os
-  arquivos `.py` de um diretório e suas subpastas.
-- **Detecção por padrão (regex)**: identifica linhas onde uma palavra
-  suspeita (`password`, `token`, `key`, `secret`, `adm`) aparece como nome
-  de variável atribuída a um valor entre aspas — não apenas em qualquer
-  lugar do texto, o que evita alarmes falsos.
-- **Tratamento de erros**: avisa de forma amigável se um arquivo ou pasta
-  não for encontrado, em vez de quebrar o programa.
+- **Full folder scan**: recursively walks through every `.py` file in a
+  directory and its subfolders.
+- **Pattern-based detection (regex)**: flags lines where a suspicious word
+  (`password`, `token`, `key`, `secret`, `adm`) appears as a variable name
+  assigned to a quoted value — not just anywhere in the text, which avoids
+  false alarms.
+- **Error handling**: shows a friendly message if a file or folder is not
+  found, instead of crashing.
 
-## Tecnologias
+## Technologies
 
-- **Python 3** (sem dependências externas)
-- **re** (expressões regulares, biblioteca padrão)
-- **os** (navegação de diretórios, biblioteca padrão)
+- **Python 3** (no external dependencies)
+- **re** (regular expressions, standard library)
+- **os** (directory navigation, standard library)
 
-## Estrutura do projeto
+## Project structure
 
+```
 security-scanner/
-├── scanner.py # Lógica de varredura: scan_file e scan_folder
-├── main.py # Interface de linha de comando
-├── teste_inseguro.py # Arquivo de exemplo com credenciais fictícias para teste
+├── scanner.py            # Scanning logic: scan_file and scan_folder
+├── main.py               # Command-line interface
+├── insecure_example.py   # Sample file with fake credentials for testing
 └── README.md
+```
 
-## Como funciona a detecção (resumo)
+## How detection works (summary)
 
-O padrão de busca usado é:
+The search pattern is:
 
 ```python
 r"(password|token|key|secret|adm)\s*=\s*[\"'].*[\"']"
 ```
 
-Isso identifica linhas no formato `palavra_suspeita = "valor"`, ignorando
-menções à palavra em outros contextos (como listas ou comentários), o que
-reduz bastante os falsos positivos comparado a uma busca de texto simples.
+It matches lines in the format `suspicious_word = "value"` and ignores
+mentions of the word in other contexts (such as lists or comments), which
+greatly reduces false positives compared to a plain text search.
 
-## Como rodar
+## How to run
 
-Não precisa instalar nenhuma dependência — só Python 3.
+No dependencies to install — just Python 3.
 
 ```bash
 git clone https://github.com/FabianoSeara/security-scanner.git
@@ -57,27 +59,29 @@ cd security-scanner
 python main.py
 ```
 
-O programa vai pedir o caminho da pasta a ser escaneada (use `.` para a
-pasta atual).
+The program will ask for the path of the folder to scan (use `.` for the
+current folder).
 
-## Exemplo de saída
+## Sample output
 
-Digite o caminho da pasta: .
+```
+Enter the folder path: .
 
-Iniciando a varredura: .
+Starting scan: .
 [ALERT] Suspicious line: api_key = "sk_live_abc123xyz789"
 [ALERT] Suspicious line: SECRET_TOKEN = "ghp_1234567890abcdef"
 
-Varredura concluída.
+Scan complete.
+```
 
-## Próximos passos
+## Next steps
 
-- [ ] Suportar outras extensões de arquivo (`.js`, `.env`, `.json`)
-- [ ] Contabilizar estatísticas da varredura (arquivos escaneados, total de alertas)
-- [ ] Permitir ignorar pastas específicas (como `__pycache__`, `.git`)
+- [ ] Support other file extensions (`.js`, `.env`, `.json`)
+- [ ] Report scan statistics (files scanned, total alerts)
+- [ ] Allow skipping specific folders (such as `__pycache__`, `.git`)
 
 ---
 
-Projeto desenvolvido por [Fabiano Seára](https://github.com/FabianoSeara) como
-parte do meu portfólio de transição de carreira para a área de tecnologia,
-com apoio de IA (Claude) no processo de aprendizado.
+Developed by [Fabiano Seára](https://github.com/FabianoSeara) as part of my
+career-transition portfolio into technology, with the help of AI (Claude)
+during the learning process.
